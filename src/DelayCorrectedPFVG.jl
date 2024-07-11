@@ -37,6 +37,6 @@ module DelayCorrectedPFVG
 
     include("noisyintersection.jl")
 
-    export noisyintersection
+    export intersectionprobabilities
 
 end

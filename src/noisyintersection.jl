@@ -1,4 +1,4 @@
-function noisyintersection(posterior, u, t)
+function intersectionprobabilities(posterior, u, t)
     
     D = length(u)
 
