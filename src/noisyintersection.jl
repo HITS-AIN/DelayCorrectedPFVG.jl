@@ -1,16 +1,8 @@
-function noisyintersection(; posterior = posterior, u = u)
+function noisyintersection(posterior, u, t)
     
     D = length(u)
 
     @assert(norm(u) ≈ 1.0)
-
-    # hack: we care only about the first 2D arguments, the rest don't matter.
-    # The correct way to deal with would have been to partition the Gaussian
-    # and the apply only the relevant part of the non linear transformation.
-
-    _x = mean([rand(posterior) for _ in 1:30])[2D+1:end]
-
-    logq(x) = logpdf(posterior, [x;_x])
 
 
     #----------------------------------------
@@ -34,7 +26,7 @@ function noisyintersection(; posterior = posterior, u = u)
 
         REPEATS = 10
 
-        objective(α, t) = logq([α; u*x₀ - α*t])
+        objective(α, t) = logpdf(posterior, [α; u*x₀ - α*t])
 
         opt = Optim.Options(iterations = 10_000, show_trace = false, show_every = 1)
 
@@ -47,7 +39,13 @@ function noisyintersection(; posterior = posterior, u = u)
     end
 
 
-    return logp
+    # evaluate likelihood of implied intersections
+
+    aux = logp.(t)
+
+    # normalise and return as discrete probabilities
+
+    exp.(aux .- logsumexp(aux))
 
 end
     
