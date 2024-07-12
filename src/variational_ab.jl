@@ -38,6 +38,9 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
     mb = map(mean, yarray)             # prior mean
     
 
+
+    𝟎 = zeros(N)
+
     # Sanity checks
     
     @assert(size(Sa) == size(Sb))
@@ -104,9 +107,9 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
 
         local auxV = [expV(μ, sqrt(σ²)) for (μ, σ²) in zip(ā, diag(Σa))]
 
-        local E = diagm(diag(Q*diagm(auxE)*Q'))
+        local E = Diagonal(Q*auxE)#diagm(diag(Q*diagm(auxE)*Q'))
 
-        local V = diagm(diag(Q*diagm(auxV)*Q'))
+        local V = Diagonal(Q*auxV)#diagm(diag(Q*diagm(auxV)*Q'))
 
 
         # calculate optimal posterior for latent function values
@@ -131,7 +134,7 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
 
         # GP prior contribution
 
-        local term2 = logpdf(MvNormal(zeros(N), K), μf) - 0.5*tr(K\Σf)
+        local term2 = logpdf(MvNormal(𝟎, K), μf) - 0.5*tr(K\Σf)
 
         # prior scale contribution
 
@@ -160,7 +163,7 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
 
     helper = x -> -objective(unpack(x)...)
 
-    opt = Optim.Options(show_trace = true, iterations = iterations, show_every = 100, g_tol=1e-9)
+    opt = Optim.Options(show_trace = true, iterations = iterations, show_every = 50, f_tol=1e-6, g_tol=1e-8)
    
     paramopt = optimize(helper, 1*randn(rg, 5L-1), NelderMead(), opt).minimizer
     
