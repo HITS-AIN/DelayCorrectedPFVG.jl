@@ -29,7 +29,8 @@ module DelayCorrectedPFVG
 
     include("ScaleShiftFactorisedPosterior.jl")
 
-    include("delayedCovariance.jl")
+    # include("delayedCovariance.jl"); 
+    include("newdelayedCovariance.jl")
 
     include("simulatedata.jl")
 
