@@ -73,11 +73,11 @@ function simulatethreelightcurves(;σ = 0.75, seed = 1)
 
     t, y, σ, truedelays, α, b = simulatedata(;σ = σ, seed = seed)
 
-    figure()
+    # figure()
 
     for i in 1:3
 
-        plot(t[i], y[i], "o", label = @sprintf("delay = %.3f", truedelays[i]))
+        # plot(t[i], y[i], "o", label = @sprintf("delay = %.3f", truedelays[i]))
 
         @printf("\nBand %d\n", i)
         @printf("\t delayed by %.2f\n", truedelays[i])
@@ -86,7 +86,7 @@ function simulatethreelightcurves(;σ = 0.75, seed = 1)
 
     end
 
-    legend()
+    # legend()
 
     return t[1:3], y[1:3], σ[1:3], truedelays[1:3]
 
@@ -96,11 +96,11 @@ function simulatefourlightcurves(;σ = 0.75, seed = 1)
 
     t, y, σ, truedelays, α, b = simulatedata(;σ = σ, seed = seed)
 
-    figure()
+    # figure()
 
     for i in 1:4
 
-        plot(t[i], y[i], "o", label = @sprintf("delay = %.3f", truedelays[i]))
+        # plot(t[i], y[i], "o", label = @sprintf("delay = %.3f", truedelays[i]))
 
         @printf("\nBand %d\n", i)
         @printf("\t delayed by %.2f\n", truedelays[i])
@@ -109,7 +109,7 @@ function simulatefourlightcurves(;σ = 0.75, seed = 1)
 
     end
 
-    legend()
+    # legend()
 
     return t[1:4], y[1:4], σ[1:4], truedelays 
 
@@ -139,7 +139,7 @@ function simulatedata(;σ = 0.75, seed = 1)
     # Data generation parameters
     #---------------------------------------------------------------------
 
-    N = [60; 50; 40; 30] # number of data items per band
+    N = [125; 125; 125; 125] # number of data items per band
 
     t = [rand(rg, N[1])*40, rand(rg, N[2])*60, rand(rg, N[3])*70, rand(rg, N[4])*80]
 
