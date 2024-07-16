@@ -139,7 +139,7 @@ function simulatedata(;σ = 0.75, seed = 1)
     # Data generation parameters
     #---------------------------------------------------------------------
 
-    N = [125; 125; 125; 125] # number of data items per band
+    N = [200; 200; 200; 200] # number of data items per band
 
     t = [rand(rg, N[1])*40, rand(rg, N[2])*60, rand(rg, N[3])*70, rand(rg, N[4])*80]
 
