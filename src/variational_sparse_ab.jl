@@ -1,4 +1,4 @@
-function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0)
+function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0, dx = dx)
 
     #---------------------------------------------------------------------
     # Fix random seed, get number of filters and check dimesions
@@ -84,7 +84,7 @@ function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel =
 
         local x = reduce(vcat, [tᵢ.-τᵢ for (tᵢ, τᵢ) in zip(tarray, τ)])
 
-        local z = inducingpoints(x; dx = 0.5)
+        local z = inducingpoints(x; dx = dx)
 
 
 
