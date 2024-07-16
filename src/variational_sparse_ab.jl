@@ -205,18 +205,8 @@ function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel =
     # paramopt = solve(prob, NLopt.LN_SBPLX(), callback = callback).u
 
 
-    q, delays_ML = let 
-        
-        ā, Σa, b̄, Σb, τ = unpack(paramopt)
+    ā, Σa, b̄, Σb, τ = unpack(paramopt)
 
-        qa = MvLogNormal(MvNormal(ā, Σa))
-
-        qb = MvNormal(b̄, Σb)
-
-        ScaleShiftFactorisedPosterior(qa, qb), τ
-
-    end
-
-    return q, delays_ML
-
+    Result(ā, Σa, b̄, Σb, τ)
+    
 end
