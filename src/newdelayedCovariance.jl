@@ -42,3 +42,14 @@ function delayedCovariance(kernel, scale, delays, ρ, x)
     Sx*[kernel(x,y;ρ=ρ) for x in delayedx, y in delayedx]*Sx
 
 end
+
+
+covariance_unit_amplitude(kernel, ρ, X)  = Symmetric(covariance_unit_amplitude(kernel, ρ, X, X))
+
+function covariance_unit_amplitude(kernel, ρ, X, Y) 
+
+    ρ <= 0 ? error(@sprintf("ρ=%.8f is <= 0", ρ)) : nothing
+
+    [kernel(x, y; ρ = ρ) for x in X, y in Y]
+
+end
