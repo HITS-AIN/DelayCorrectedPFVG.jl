@@ -140,13 +140,13 @@ function infercommonlengthscale(tarray, yarray, stdarray; kernel = kernel, itera
 
     function getsolution(i)
 
-        local opt = Optim.Options(show_trace = verbose, iterations = iterations, show_every = 2, g_tol=1e-6)
+        local opt = Optim.Options(show_trace = verbose, iterations = iterations, show_every = 100, g_tol=1e-6)
 
         local randomsolutions = [sampleunconstrainedsolution(i) for _ in 1:initialrandom]
 
         local bestindex = argmin(map(safenegativeobj, randomsolutions))
 
-        local finalresult = optimize(safenegativeobj,randomsolutions[bestindex], NelderMead(), opt)
+        local finalresult = Optim.optimize(safenegativeobj,randomsolutions[bestindex], NelderMead(), opt)
 
         return finalresult
 
