@@ -1,4 +1,4 @@
-function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0)
+function variational_ab(tarray, yarray, stdarray; JITTER = 1e-8, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0)
 
     #---------------------------------------------------------------------
     # Fix random seed, get number of filters and check dimesions
@@ -28,14 +28,14 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
 
     # prior for scaling parameter before exponentiation
 
-    @show Sa = diagm(10 * ones(L)) # this prior requires more thinking❗
+    Sa = Diagonal(10 * ones(L)) # this prior requires more thinking❗
     
     ma = log.(map(var, yarray))
 
 
-    Sb = 100 * diagm(map(var, yarray)) # inflated prior covariance
+    Sb = 100 * Diagonal(map(var, yarray)) # inflated prior covariance
     
-    mb = map(mean, yarray)             # prior mean
+    mb = map(mean, yarray) # prior mean
     
 
 
@@ -117,7 +117,7 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
         local ȳ = (Y - Q*b̄)
 
         local Σf = inversion_1(K, E*𝛃*E + 𝛃*V)
-
+        
         local μf = Σf * E * 𝛃 * ȳ
 
         
@@ -165,7 +165,7 @@ function variational_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel
 
     opt = Optim.Options(show_trace = true, iterations = iterations, show_every = 50, f_tol=1e-6, g_tol=1e-8)
    
-    paramopt = optimize(helper, 1*randn(rg, 5L-1), NelderMead(), opt).minimizer
+    paramopt = Optim.optimize(helper, 1*randn(rg, 5L-1), NelderMead(), opt).minimizer
     
 
     q, delays_ML = let 
