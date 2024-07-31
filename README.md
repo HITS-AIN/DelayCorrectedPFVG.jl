@@ -9,7 +9,7 @@ It is a Julia implementation of a delayed corrected probabilistic flux variation
 
 ## 🚴 Quick start
 
-After installing the package, see [here]([installation]), you can proceed to the example [below](example).
+After installing the package, see [here]([installation]), you can proceed to the example [below](how-to-obtain-posterior-of-scaling-and-shifting-parameters).
 
 ## 💾 Installation
 
@@ -37,7 +37,7 @@ tobs, yobs, σobs, truedelays = simulatetwolightcurves() # output omitted
 
 For more details, please refer to the following [section](https://github.com/HITS-AIN/GPCC.jl?tab=readme-ov-file#-how-to-simulate-data) in package GPCC for the simulation of data.
 
-## ▶ How to obtain posterior of scaling and shifting parameters(#example)
+## ▶ How to obtain posterior of scaling and shifting parameters
 
 The following script provides a complete receipe on how to infer the posterior of the scaling and shifting parameters.
 Start Julia with multiple threads, e.g. `julia -t8` starts Julia with 8 threads.
