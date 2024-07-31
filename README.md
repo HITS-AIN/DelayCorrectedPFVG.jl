@@ -11,7 +11,7 @@ It is a Julia implementation of a delayed corrected probabilistic flux variation
 
 After installing the package, see [here]([installation]), you can proceed to the example [below](example).
 
-## 💾 Installation (#installation)
+## 💾 Installation
 
 Apart from cloning, an easy way of using the package is the following:
 
