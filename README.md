@@ -28,13 +28,41 @@ As it is a computationally intensive method, we recommend it to run it using mul
 
 Method `simulatetwolightcurves` can be used to simulate data in 2 arbitrary (non-physical) bands:
 ```
-using GPCC
+using DelayCorrectedPFVG
 tobs, yobs, σobs, truedelays = simulatetwolightcurves() # output omitted
 ```
 
 For more details, please refer to the following [section](https://github.com/HITS-AIN/GPCC.jl?tab=readme-ov-file#-how-to-simulate-data) in package GPCC for the simulation of data.
 
 ## ▶ How to obtain posterior of scaling and shifting parameters
+
+The following script provides a complete receipe on how to infer the posterior of the scaling and shifting parameters.
+Start Julia with multiple threads, e.g. `julia -t8` starts Julia with 8 threads.
+Then use the following
+```
+using DelayCorrectedPFVG
+
+# Execute the following for better performance with multiple threads
+using LinearAlgebra
+BLAS.set_num_threads(1) # Set the number of BLAS threads to 1
+
+using ThreadPinning # must be indepedently installed
+pinthreads(:cores) # allows you to pin Julia threads to specific CPU-threads
+
+warmup() # run this for Julia to precompile code
+
+# Simulate some data
+tobs, yobs, σobs, truedelays = simulatetwolightcurves()
+
+# Define candidate delays
+candidatedelays = collect(0.0:0.1:5.0)
+
+# Get posterior of scaling and shift parameters
+logl, q = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterations = 10_000)
+```
+
+## ▶ How to obtain posterior of scaling and shifting parameters
+
 
 
 
