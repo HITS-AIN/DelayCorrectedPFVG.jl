@@ -1,14 +1,22 @@
 module DelayCorrectedPFVG
 
-    using Random, Optim, Distributions, LinearAlgebra, Distances
+    using Random, Distributions, LinearAlgebra, Distances
 
-    using Printf, MiscUtil
+    using Optimization, OptimizationNLopt, Optim
+
+    using JLD2, Printf, MiscUtil
 
     using Statistics
 
     using StatsFuns: logsumexp
 
     using StatsFuns: softplus
+
+    using GPCC: posteriordelay, infercommonlengthscale, delayedCovariance,
+                Qvector, Qmatrix, rbf, OU, matern32, matern52,
+                simulatetwolightcurves, simulatethreelightcurves
+
+    export simulatetwolightcurves, simulatethreelightcurves, rbf, OU, matern32, matern52
 
     using ExponentialExpectations: E as __E, V as __V
 
@@ -17,27 +25,29 @@ module DelayCorrectedPFVG
     expV(μ, σ) = __V(a=1.0, μ=μ, σ=σ, b=0.0)
 
 
-    include("infercommonlengthscale.jl")
+    include("ObjectiveWrapper.jl")
+    
+    include("inducingpoints.jl")
+    include("variational_sparse_ab_optimise_lengthscale_fixeddelay.jl")
 
-    export infercommonlengthscale
+    export variational_sparse_ab
 
-    include("util.jl")
-
-    include("variational_ab.jl")
+    include("variational_ab_fixeddelay.jl")
 
     export variational_ab
 
     include("ScaleShiftFactorisedPosterior.jl")
 
-    # include("delayedCovariance.jl"); 
-    include("newdelayedCovariance.jl")
-
-    include("simulatedata.jl")
-
-    export simulatetwolightcurves, simulatethreelightcurves, simulatefourlightcurves
-
     include("noisyintersection.jl")
 
     export intersectionprobabilities
+
+    include("posteriors_a_b.jl")
+
+    export posteriors_a_b
+
+    include("warmup.jl")
+
+    export warmup
 
 end

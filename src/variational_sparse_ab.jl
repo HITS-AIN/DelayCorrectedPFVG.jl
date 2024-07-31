@@ -1,4 +1,4 @@
-function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0, dx = dx)
+function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-8, kernel = kernel, iterations = iterations, seed = 1,  ρfixed =  ρfixed, τmax = 30.0, dx = dx)
 
     #---------------------------------------------------------------------
     # Fix random seed, get number of filters and check dimesions
@@ -9,6 +9,15 @@ function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel =
     L = length(tarray)
     
     @assert(L == length(yarray) == length(tarray) == length(stdarray))
+
+    #-----------------------------------------
+    # Report maximum number of inducing points
+    #-----------------------------------------
+
+    let
+
+        @show inducingpoints([tarray[1] ;tarray[2] .- τmax]; dx = dx)
+    end
 
 
     #---------------------------------------------------------------------
@@ -193,16 +202,16 @@ function variational_sparse_ab(tarray, yarray, stdarray; JITTER = 1e-6, kernel =
 
     callback = getcallback(helperwrapper; howoften = 10)
 
-    opt = Optim.Options(show_trace = false, iterations = iterations, show_every = 1, g_tol=1e-8, callback = callback)
+    # opt = Optim.Options(show_trace = false, iterations = iterations, show_every = 1, g_tol=1e-8, callback = callback)
    
-    paramopt = optimize(helperwrapper, 3*randn(rg, 5L-1), NelderMead(), opt).minimizer
+    # paramopt = optimize(helperwrapper, 3*randn(rg, 5L-1), NelderMead(), opt).minimizer
     
 
-    # fo = OptimizationFunction((x,_)->helperwrapper(x))
+    fo = OptimizationFunction((x,_)->helperwrapper(x))
     
-    # prob = Optimization.OptimizationProblem(fo,  3*randn(rg, 5L))
+    prob = Optimization.OptimizationProblem(fo,  3*randn(rg, 5L-1))
 
-    # paramopt = solve(prob, NLopt.LN_SBPLX(), callback = callback).u
+    paramopt = solve(prob, NLopt.LN_SBPLX(), callback = callback, maxiters = iterations).u
 
 
     ā, Σa, b̄, Σb, τ = unpack(paramopt)

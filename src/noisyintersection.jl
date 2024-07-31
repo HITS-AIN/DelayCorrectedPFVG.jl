@@ -30,7 +30,7 @@ function intersectionprobabilities(posterior, u, t)
 
         opt = Optim.Options(iterations = 10_000, show_trace = false, show_every = 1)
 
-        res = [optimize(x -> -objective(unpack(x)...), 3*randn(D+1),  NelderMead(), opt) for _ in 1:REPEATS]
+        res = [Optim.optimize(x -> -objective(unpack(x)...), 3*randn(D+1),  NelderMead(), opt) for _ in 1:REPEATS]
 
         bestindex = argmin([r.minimum for r in res])
 
