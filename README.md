@@ -22,7 +22,7 @@ add DelayCorrectedPFVG
 ## 🚀 An important note about performance
 
 The present code relies in the background on the [Gaussian Process cross-correlation](https://github.com/HITS-AIN/GPCC.jl) model in order to obtain the most likely delays.
-As it is a computationally intensive method, we recommend it to run it using multiple threads. We provide information [here](https://github.com/HITS-AIN/GPCC.jl?tab=readme-ov-file#-an-important-note-about-performance) on how to do this.
+As it is a computationally intensive method, we recommend running it using multiple threads. We provide information [here](https://github.com/HITS-AIN/GPCC.jl?tab=readme-ov-file#-an-important-note-about-performance) on how to do this.
 
 ## ▶ How to simulate data
 
