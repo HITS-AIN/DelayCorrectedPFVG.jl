@@ -38,7 +38,7 @@ For more details, please refer to the following [section](https://github.com/HIT
 
 The following script provides a complete receipe on how to infer the posterior of the scaling and shifting parameters.
 Start Julia with multiple threads, e.g. `julia -t8` starts Julia with 8 threads.
-Then use the following
+Then use the following:
 ```
 using DelayCorrectedPFVG
 
