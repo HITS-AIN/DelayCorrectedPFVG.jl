@@ -38,9 +38,9 @@ tobs, yobs, σobs, truedelays = simulatetwolightcurves() # output omitted
 
 For more details, please refer to the following [section](https://github.com/HITS-AIN/GPCC.jl?tab=readme-ov-file#-how-to-simulate-data) in package GPCC for the simulation of data.
 
-## ▶ How to obtain posterior of scaling and shifting parameters
+## ▶ Posterior of scaling and shifting parameters and density of intersection
 
-The following script provides a complete receipe on how to infer the posterior of the scaling and shifting parameters.
+The following script provides a complete receipe on how to infer the posterior of the scaling and shifting parameters and the density of the intersection point.
 Start Julia with multiple threads, e.g. `julia -t8` starts Julia with 8 threads.
 Then use the following:
 ```
@@ -65,14 +65,8 @@ candidatedelays = collect(0.0:0.1:5.0)
 # logl is the returned log-likelihood, i.e. the "quality of the posterior"
 # q is the posterior of the scaling and shifting parameters 
 logl, q = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterations = 10_000)
-```
 
-
-## ▶ How to calculate density of intersection point
-
-As an example, we assume that the galaxy vector is given by `u`.
-Havong obtained the posterior of  scaling and shifting parameters `q`, we use the following script to obtain the density of the intersection point.
-```
+# We assume that the galaxy vector is given by `u`.
 u = [6.0; 15.0] # this the shift vector that was used to shift the synthetic data.
 
 # define candidate intersection points u⋅t
