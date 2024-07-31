@@ -2,7 +2,7 @@
 
 ## ℹ What is this?
 
-It is a Julia implementation of a delayed corrected probabilistic flux variation gradient. Advantages over the [PVFG](https://github.com/HITS-AIN/ProbabilisticFluxVariationGradient.jl) include:
+This is a Julia implementation of a delayed corrected probabilistic flux variation gradient. Advantages over the [PVFG](https://github.com/HITS-AIN/ProbabilisticFluxVariationGradient.jl) include:
 
 - It can deal with the presence of delays in the light curves.
 - It can deal with irregularly sampled light curves.
