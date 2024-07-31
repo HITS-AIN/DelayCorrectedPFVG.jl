@@ -75,6 +75,7 @@ t = 0:0.1:60
 pmf = intersectionprobabilities(q, u/norm(u), t); # note that the galaxy vector is normalised
 
 using PyPlot # needs to be independently installed (or other plotting package)
+figure("probability of intersection points implied by u⋅t")
 plot(t, pmf)
 
 # The peak of the plot above should be at
