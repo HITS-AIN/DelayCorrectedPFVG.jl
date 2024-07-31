@@ -61,8 +61,25 @@ candidatedelays = collect(0.0:0.1:5.0)
 logl, q = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterations = 10_000)
 ```
 
-## ▶ How to obtain posterior of scaling and shifting parameters
 
+## ▶ How to calculate density of intersection point
+
+As an example, we assume that the galaxy vector is given by `u`.
+```
+u = [6.0; 15.0] # this the shift vector that was used to shift the synthetic data.
+
+# define candidate intersection points u⋅t
+t = 0:0.1:60
+
+# obtain probabilities for each candidate insersection point implied by u⋅t
+pmf = intersectionprobabilities(q, u/norm(u), t); # note that the galaxy vector is normalised
+
+using PyPlot # needs to be independently installed (or other plotting package)
+plot(t, pmf)
+
+# The peak of the plot above should be at
+norm(u)
+```
 
 
 
