@@ -7,10 +7,6 @@ It is a Julia implementation of a delayed corrected probabilistic flux variation
 - It can deal with the presence of delays in the light curves.
 - It can deal with irregularly sampled light curves.
 
-## 🚴 Quick start
-
-After installing the package, see [here]([installation]), you can proceed to the example [below](▶-how-to-obtain-posterior-of-scaling-and-shifting-parameters).
-
 ## 💾 Installation
 
 Apart from cloning, an easy way of using the package is the following:
