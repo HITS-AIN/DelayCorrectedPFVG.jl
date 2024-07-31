@@ -10,7 +10,7 @@ It is a Julia implementation of a delayed corrected probabilistic flux variation
 
 ## 🚴 Quick start
 
-After installing the package, see [here](#💾-installation), you can proceed to the example [below](▶-how-to-obtain-posterior-of-scaling-and-shifting-parameters).
+After installing the package, see [here](#💾-installation), you can proceed to the example [below](#▶-how-to-obtain-posterior-of-scaling-and-shifting-parameters).
 
 ## 💾 Installation
 
