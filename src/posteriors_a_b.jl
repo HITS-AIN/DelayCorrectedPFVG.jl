@@ -31,6 +31,6 @@ function posteriors_a_b(tobs, yobs, σobs, candidatedelays; kernel = kernel, ite
 
     bestindex = argmin([s[1] for s in solutions])
 
-    return -1.0 * solutions[bestindex][1], solutions[bestindex][2]
+    return -1.0 * solutions[bestindex][1], solutions[bestindex][2], delays
 
 end
