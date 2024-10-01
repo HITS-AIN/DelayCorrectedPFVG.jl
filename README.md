@@ -69,7 +69,7 @@ logl, q = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterati
 # We assume that the galaxy vector is given by `u`.
 u = [6.0; 15.0] # this the shift vector that was used to shift the synthetic data.
 
-# define candidate intersection points u⋅t
+# define candidate intersection points u/norm(u)⋅t
 t = 0:0.1:60
 
 # obtain probabilities for each candidate insersection point implied by u⋅t
