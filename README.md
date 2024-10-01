@@ -64,7 +64,7 @@ candidatedelays = collect(0.0:0.1:5.0)
 # Get posterior of scaling and shifting parameters
 # logl is the returned log-likelihood, i.e. the "quality of the posterior"
 # q is the posterior of the scaling and shifting parameters 
-logl, q = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterations = 10_000)
+logl, q, delay = posteriors_a_b(tobs, yobs, σobs, candidatedelays, kernel=rbf, iterations = 10_000)
 
 # We assume that the galaxy vector is given by `u`.
 u = [6.0; 15.0] # this the shift vector that was used to shift the synthetic data.
