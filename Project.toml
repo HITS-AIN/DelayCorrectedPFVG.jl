@@ -1,7 +1,7 @@
 name = "DelayCorrectedPFVG"
 uuid = "ad9bf4b2-67b2-497f-82b2-ca17e89facaf"
 authors = ["Nikos Gianniotis <ngiann@gmail.com> and contributors"]
-version = "1.0.1-DEV"
+version = "1.0.2"
 
 [deps]
 Distances = "b4f34e82-e78d-54a5-968a-f98e89d6e8f7"
