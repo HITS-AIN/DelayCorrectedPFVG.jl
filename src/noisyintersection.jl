@@ -26,7 +26,7 @@ function intersectionprobabilities(posterior, u, t)
 
         REPEATS = 10
 
-        objective(α, t) = logpdf(posterior, [α; u*x₀ - α*t])
+        objective(α, t) = only(logpdf(posterior, [α; u*x₀ - α*t]))
 
         opt = Optim.Options(iterations = 10_000, show_trace = false, show_every = 1)
 

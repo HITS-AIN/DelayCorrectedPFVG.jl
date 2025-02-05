@@ -12,7 +12,8 @@ module DelayCorrectedPFVG
 
     using StatsFuns: softplus
 
-    using GPCC: posteriordelay, infercommonlengthscale, delayedCovariance,
+    using FasterGPCC: posteriordelay
+    using GPCC: infercommonlengthscale, delayedCovariance,
                 Qvector, Qmatrix, rbf, OU, matern32, matern52,
                 simulatetwolightcurves, simulatethreelightcurves
 
